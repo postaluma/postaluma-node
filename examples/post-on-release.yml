@@ -1,0 +1,18 @@
+# A draft on all your channels for every release. Copy it to .github/workflows,
+# and save your key as the repository secret POSTALUMA_KEY.
+name: Post about the release
+on:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save a draft
+        env:
+          POSTALUMA_KEY: ${{ secrets.POSTALUMA_KEY }}
+          TEXT: ${{ github.event.repository.name }} ${{ github.event.release.tag_name }} is out. ${{ github.event.release.html_url }}
+          RELEASE: ${{ github.event.release.id }}
+        # Add --time next to plan it instead of saving a draft.
+        run: npx --yes postaluma@0 post "$TEXT" --to all --request-id "release-$RELEASE"
