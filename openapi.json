@@ -1,0 +1,5972 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Postaluma API",
+  "version": "1",
+  "description": "Plan and publish posts from your own code. How it works: https://postaluma.com/docs/api"
+ },
+ "servers": [
+  {
+   "url": "https://api.postaluma.com"
+  }
+ ],
+ "security": [
+  {
+   "key": []
+  }
+ ],
+ "paths": {
+  "/v1/channels": {
+   "get": {
+    "operationId": "listChannels",
+    "summary": "Your channels",
+    "description": "The social media channels connected to this project, with what each network allows and needs, the project’s time zone and the time there now.",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "project": {
+           "type": "string"
+          },
+          "time_zone": {
+           "type": "string"
+          },
+          "now": {
+           "type": "string"
+          },
+          "free_times": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "calendar_url": {
+           "type": "string"
+          },
+          "writing_style": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "How its posts should sound. null: nobody described it."
+          },
+          "needs_ok": {
+           "type": "boolean"
+          },
+          "channel_sets": {
+           "type": "array",
+           "description": "A set may also hold what such a post begins with: a text to fill in or build on, a first comment, a label, a channel’s own text and options.",
+           "items": {
+            "type": "object",
+            "required": [
+             "name",
+             "channel_ids",
+             "text",
+             "thread",
+             "first_comment",
+             "label",
+             "channels"
+            ],
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "channel_ids": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "text": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "thread": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "first_comment": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "text",
+               "after_minutes",
+               "at_likes"
+              ],
+              "properties": {
+               "text": {
+                "type": "string"
+               },
+               "after_minutes": {
+                "type": "number"
+               },
+               "at_likes": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               }
+              }
+             },
+             "label": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "channels": {
+              "type": "array",
+              "description": "What only one of its channels has.",
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "own_text",
+                "own_first_comment",
+                "later_minutes",
+                "options"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "own_text": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "own_first_comment": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "later_minutes": {
+                 "type": "integer"
+                },
+                "options": {
+                 "type": "object"
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "labels": {
+           "type": "array",
+           "description": "Nobody outside sees them.",
+           "items": {
+            "type": "string"
+           }
+          },
+          "tagged_sites": {
+           "type": "array",
+           "description": "Links to these sites get utm_source, utm_medium and, from the label, utm_campaign when a post goes out. Write them without.",
+           "items": {
+            "type": "string"
+           }
+          },
+          "counts_clicks": {
+           "type": "boolean",
+           "description": "Links go out as short ones that count clicks: link_clicks on a post. Write the full address, never a short one."
+          },
+          "channels": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "network",
+             "name",
+             "free_times",
+             "username",
+             "needs_reconnecting",
+             "reconnect_reason",
+             "paused",
+             "drafts_only",
+             "needs",
+             "required_options",
+             "options",
+             "max_text",
+             "max_text_with_images",
+             "max_text_with_video",
+             "text_counted",
+             "max_images",
+             "max_videos",
+             "max_video_seconds",
+             "images_with_videos",
+             "threads",
+             "first_comments"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "network": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "free_times": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "username": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "needs_reconnecting": {
+              "type": "boolean"
+             },
+             "reconnect_reason": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "paused": {
+              "type": "boolean"
+             },
+             "drafts_only": {
+              "type": "boolean",
+              "description": "You can only save drafts for it (TikTok and Pinterest)."
+             },
+             "needs": {
+              "type": "string",
+              "enum": [
+               "nothing",
+               "image or video",
+               "video"
+              ],
+              "description": "What a post there can’t go without."
+             },
+             "required_options": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "options": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "max_text": {
+              "type": "number"
+             },
+             "max_text_with_images": {
+              "type": "number"
+             },
+             "max_text_with_video": {
+              "type": "number"
+             },
+             "text_counted": {
+              "type": "string"
+             },
+             "max_images": {
+              "type": "number"
+             },
+             "max_videos": {
+              "type": "number"
+             },
+             "max_video_seconds": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "images_with_videos": {
+              "type": "boolean",
+              "description": "Both in one post."
+             },
+             "threads": {
+              "type": "boolean",
+              "description": "It takes the posts of `thread`."
+             },
+             "first_comments": {
+              "type": "boolean",
+              "description": "It takes a first_comment."
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "project",
+          "time_zone",
+          "now",
+          "free_times",
+          "calendar_url",
+          "writing_style",
+          "needs_ok",
+          "channel_sets",
+          "labels",
+          "tagged_sites",
+          "counts_clicks",
+          "channels"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/posts": {
+   "get": {
+    "operationId": "listPosts",
+    "summary": "Your posts",
+    "description": "Posts of this project with their time and status, a link and how many views, likes and comments where they’re live, and the reason where they failed. Give from and to for a period, status to narrow it down, or neither for those made last.",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "description": "From this time on, like 2027-01-15 or 2027-01-15T09:00. Leaves out drafts without a time.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "description": "Up to this time, not included.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "description": "Only these. “partial” is out on some channels and not on others.",
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "draft",
+         "scheduled",
+         "publishing",
+         "published",
+         "partial",
+         "failed"
+        ]
+       }
+      },
+      "style": "form",
+      "explode": false
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "Up to 100; 50 when left out.",
+      "schema": {
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "time_zone": {
+           "type": "string"
+          },
+          "posts": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "status",
+             "time",
+             "text",
+             "label",
+             "client_approved",
+             "approval",
+             "thread",
+             "first_comment",
+             "media",
+             "channels"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "status": {
+              "type": "string",
+              "enum": [
+               "draft",
+               "scheduled",
+               "publishing",
+               "published",
+               "partial",
+               "failed"
+              ]
+             },
+             "time": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             },
+             "label": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "client_approved": {
+              "type": [
+               "boolean",
+               "null"
+              ],
+              "description": "Whether the client said yes to it as it is now. false: it won’t go out before they do, and a change of its text, files or channels needs a new yes. null: this project doesn’t ask a client."
+             },
+             "approval": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "state",
+               "note"
+              ],
+              "description": "sent_back: they want it changed first, and note says what. null: neither.",
+              "properties": {
+               "state": {
+                "type": "string",
+                "enum": [
+                 "waiting",
+                 "sent_back"
+                ]
+               },
+               "note": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               }
+              }
+             },
+             "thread": {
+              "type": "array",
+              "description": "The posts that follow it.",
+              "items": {
+               "type": "string"
+              }
+             },
+             "first_comment": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "text",
+               "after_minutes",
+               "at_likes"
+              ],
+              "properties": {
+               "text": {
+                "type": "string"
+               },
+               "after_minutes": {
+                "type": "number"
+               },
+               "at_likes": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               }
+              }
+             },
+             "media": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "kind",
+                "name",
+                "alt",
+                "in_post",
+                "tag_people"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "kind": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                },
+                "alt": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "in_post": {
+                 "type": "integer"
+                },
+                "tag_people": {
+                 "type": "array",
+                 "description": "People tagged on Instagram.",
+                 "items": {
+                  "type": "object",
+                  "required": [
+                   "name"
+                  ],
+                  "properties": {
+                   "name": {
+                    "type": "string"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             },
+             "channels": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "network",
+                "name",
+                "status",
+                "own_text",
+                "own_first_comment",
+                "time",
+                "later_minutes",
+                "first_comment",
+                "repost",
+                "left_out",
+                "options",
+                "link",
+                "published_at",
+                "error",
+                "remarks",
+                "link_clicks",
+                "numbers"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "network": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                },
+                "status": {
+                 "type": "string"
+                },
+                "own_text": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "own_first_comment": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "Empty: none on this channel."
+                },
+                "time": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "When it goes out there, or was planned to."
+                },
+                "later_minutes": {
+                 "type": "integer",
+                 "description": "How long after the post’s time was chosen for it."
+                },
+                "first_comment": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "required": [
+                  "status",
+                  "time",
+                  "at_likes",
+                  "reason"
+                 ],
+                 "description": "What became of the first comment, once the post is out. unsure: it may be there, so it isn’t sent again.",
+                 "properties": {
+                  "status": {
+                   "type": "string",
+                   "enum": [
+                    "waiting",
+                    "sending",
+                    "out",
+                    "failed",
+                    "unsure",
+                    "missed"
+                   ],
+                   "description": "missed: the post never got the likes it waited for."
+                  },
+                  "time": {
+                   "type": [
+                    "string",
+                    "null"
+                   ],
+                   "description": "null while it waits for likes."
+                  },
+                  "at_likes": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "reason": {
+                   "type": [
+                    "string",
+                    "null"
+                   ]
+                  }
+                 }
+                },
+                "repost": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "required": [
+                  "status",
+                  "time",
+                  "at_likes",
+                  "reason"
+                 ],
+                 "description": "What became of the repost, once the post is out.",
+                 "properties": {
+                  "status": {
+                   "type": "string",
+                   "enum": [
+                    "waiting",
+                    "sending",
+                    "out",
+                    "failed",
+                    "unsure",
+                    "missed"
+                   ],
+                   "description": "missed: the post never got the likes it waited for."
+                  },
+                  "time": {
+                   "type": [
+                    "string",
+                    "null"
+                   ],
+                   "description": "null while it waits for likes."
+                  },
+                  "at_likes": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "reason": {
+                   "type": [
+                    "string",
+                    "null"
+                   ]
+                  }
+                 }
+                },
+                "left_out": {
+                 "type": "array",
+                 "description": "Media ids it goes without.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "options": {
+                 "type": "object"
+                },
+                "link": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "Where it is live."
+                },
+                "published_at": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "error": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "Why it didn’t go out."
+                },
+                "remarks": {
+                 "type": "array",
+                 "description": "What didn’t work although it’s out, such as the rest of a thread.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "link_clicks": {
+                 "type": [
+                  "number",
+                  "null"
+                 ],
+                 "description": "How often people pressed its links. null: they aren’t counted."
+                },
+                "numbers": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "required": [
+                  "views",
+                  "likes",
+                  "comments",
+                  "shares",
+                  "as_of"
+                 ],
+                 "description": "What people did with it so far. null: the network doesn’t tell us (Pinterest, Telegram, Discord, WordPress and Ghost never do), or not yet. Networks count differently, so compare posts within one network and never add up numbers from several.",
+                 "properties": {
+                  "views": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "likes": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "comments": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "shares": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "as_of": {
+                   "type": "string"
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "has_more": {
+           "type": "boolean",
+           "description": "There are more: give from and to, or a status."
+          }
+         },
+         "required": [
+          "time_zone",
+          "posts",
+          "has_more"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createPost",
+    "summary": "Create a post",
+    "description": "Saves a new post for one or more channels. With a time it’s scheduled and goes out publicly by itself at that time; without one it’s a draft. Posts for TikTok and Pinterest are always saved as drafts, to be finished in the app.",
+    "parameters": [
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "description": "Any text of your own, up to 200 characters. The same one again returns the post made the first time, so a request can be sent again safely.",
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "The text for all channels."
+         },
+         "channels": {
+          "type": "array",
+          "description": "Where it goes.",
+          "items": {
+           "type": "object",
+           "required": [
+            "id"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "description": "The channel’s id, from GET /v1/channels."
+            },
+            "text": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "This channel’s own text. Leave it out to use the post’s text. When changing a post: null to use the post’s text again."
+            },
+            "first_comment": {
+             "type": "string",
+             "description": "This channel’s own first comment, instead of the post’s. Empty: none on this channel."
+            },
+            "later_minutes": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 10080,
+             "description": "How long after the post’s time it goes out on this channel. 0: at that time, with the others. Whoever goes first always goes at the post’s time."
+            },
+            "leave_out": {
+             "type": "array",
+             "description": "Media ids this channel goes without, for example when it takes fewer pictures than the others.",
+             "items": {
+              "type": "string"
+             }
+            },
+            "options": {
+             "type": "object",
+             "required": [],
+             "additionalProperties": false,
+             "description": "Settings only this channel’s network has.",
+             "properties": {
+              "format": {
+               "type": "string",
+               "enum": [
+                "feed",
+                "story",
+                "reel"
+               ],
+               "description": "Instagram: feed or story. Facebook: feed, reel or story. A story is one image or an upright video, and its text stays out."
+              },
+              "share_to_feed": {
+               "type": "boolean",
+               "description": "Instagram: show a reel in the profile grid too."
+              },
+              "trial_reel": {
+               "type": "string",
+               "enum": [
+                "manual",
+                "auto"
+               ],
+               "description": "Instagram, one video: show the reel only to people who don’t follow the account at first. manual: somebody has to show it to followers, in Instagram. auto: Instagram does if it does well."
+              },
+              "collaborators": {
+               "type": "array",
+               "description": "Instagram posts and reels: up to 3 usernames invited as collaborators. The post shows on their profiles too once they accept.",
+               "items": {
+                "type": "string"
+               }
+              },
+              "song": {
+               "type": "object",
+               "required": [
+                "id"
+               ],
+               "additionalProperties": false,
+               "description": "Instagram reels: a song from Instagram’s library over the video. Tell them which one you took, so they can listen to it first.",
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "description": "From GET /v1/songs. Empty takes the song off."
+                },
+                "title": {
+                 "type": "string",
+                 "description": "As GET /v1/songs gave it."
+                },
+                "artist": {
+                 "type": "string",
+                 "description": "As GET /v1/songs gave it."
+                },
+                "video_volume": {
+                 "type": "integer",
+                 "minimum": 1,
+                 "maximum": 100,
+                 "description": "How loud the video’s own sound stays. As it is when left out."
+                }
+               }
+              },
+              "title": {
+               "type": "string",
+               "description": "YouTube: the video’s title, required, up to 100 characters. TikTok: the title of a photo post, up to 90. Pinterest: the Pin’s title, up to 100. WordPress, Ghost and Dev.to: the article’s title, up to 200, on Dev.to 128 without its spaces; when left out it’s the text’s first line. LinkedIn: the title over pictures shown as pages, up to 100; the text’s first line when left out."
+              },
+              "link": {
+               "type": "string",
+               "description": "Pinterest: the page the Pin leads to. When left out it’s the first link in the text."
+              },
+              "privacy": {
+               "type": "string",
+               "enum": [
+                "public",
+                "unlisted",
+                "private"
+               ],
+               "description": "YouTube: who can watch it. Public when left out."
+              },
+              "tags": {
+               "type": "array",
+               "description": "YouTube, WordPress, Ghost and Dev.to: tags. Dev.to takes four, each one word of small letters.",
+               "items": {
+                "type": "string"
+               }
+              },
+              "original_link": {
+               "type": "string",
+               "description": "Dev.to: where the article was published first, when it’s also somewhere else. Search engines then show that one."
+              },
+              "site_category": {
+               "type": "string",
+               "description": "WordPress: the name of a category that is on the site already. The site’s usual one when left out."
+              },
+              "category": {
+               "type": "string",
+               "enum": [
+                "Film & Animation",
+                "Autos & Vehicles",
+                "Music",
+                "Pets & Animals",
+                "Sports",
+                "Travel & Events",
+                "Gaming",
+                "People & Blogs",
+                "Comedy",
+                "Entertainment",
+                "News & Politics",
+                "Howto & Style",
+                "Education",
+                "Science & Technology",
+                "Nonprofits & Activism"
+               ],
+               "description": "YouTube: the category. YouTube picks when left out."
+              },
+              "notify_subscribers": {
+               "type": "boolean",
+               "description": "YouTube: false to publish without telling the subscribers. They are told when left out."
+              },
+              "made_for_kids": {
+               "type": "boolean",
+               "description": "YouTube: the video is made for children."
+              },
+              "paid_promotion": {
+               "type": "boolean",
+               "description": "YouTube: somebody paid for it."
+              },
+              "ai_generated": {
+               "type": "boolean",
+               "description": "YouTube, TikTok and Instagram: it shows realistic scenes made or changed with AI. Facebook and Threads: the post has content made with AI. Not for stories. Dev.to: the article was partly made with AI."
+              },
+              "visibility": {
+               "type": "string",
+               "enum": [
+                "public",
+                "unlisted",
+                "private"
+               ],
+               "description": "Mastodon: who can see it."
+              },
+              "connections_only": {
+               "type": "boolean",
+               "description": "Not on a Page."
+              },
+              "as_pages": {
+               "type": "boolean",
+               "description": "LinkedIn: several pictures become pages to swipe through, as a document, instead of a grid. Good for slides. Their alt text doesn’t go with them."
+              },
+              "content_warning": {
+               "type": "string",
+               "description": "Mastodon: hides the post behind this warning."
+              },
+              "replies_from": {
+               "type": "string",
+               "enum": [
+                "followers",
+                "following",
+                "mentioned",
+                "nobody"
+               ],
+               "description": "Threads and Bluesky: who can reply. following: people the account follows. nobody: Bluesky only."
+              },
+              "topic": {
+               "type": "string",
+               "description": "Threads: the one topic the post is about, up to 50 characters, without # and without . or &."
+              },
+              "hide_media": {
+               "type": "boolean",
+               "description": "Threads and Mastodon: pictures and videos stay blurred until somebody presses them, for spoilers or sensitive scenes."
+              },
+              "language": {
+               "type": "string",
+               "enum": [
+                "aa",
+                "ab",
+                "ae",
+                "af",
+                "ak",
+                "am",
+                "an",
+                "ar",
+                "as",
+                "av",
+                "ay",
+                "az",
+                "ba",
+                "be",
+                "bg",
+                "bi",
+                "bm",
+                "bn",
+                "bo",
+                "br",
+                "bs",
+                "ca",
+                "ce",
+                "ch",
+                "co",
+                "cr",
+                "cs",
+                "cu",
+                "cv",
+                "cy",
+                "da",
+                "de",
+                "dv",
+                "dz",
+                "ee",
+                "el",
+                "en",
+                "eo",
+                "es",
+                "et",
+                "eu",
+                "fa",
+                "ff",
+                "fi",
+                "fj",
+                "fo",
+                "fr",
+                "fy",
+                "ga",
+                "gd",
+                "gl",
+                "gu",
+                "gv",
+                "ha",
+                "he",
+                "hi",
+                "ho",
+                "hr",
+                "ht",
+                "hu",
+                "hy",
+                "hz",
+                "ia",
+                "id",
+                "ie",
+                "ig",
+                "ii",
+                "ik",
+                "io",
+                "is",
+                "it",
+                "iu",
+                "ja",
+                "jv",
+                "ka",
+                "kg",
+                "ki",
+                "kj",
+                "kk",
+                "kl",
+                "km",
+                "kn",
+                "ko",
+                "kr",
+                "ks",
+                "ku",
+                "kv",
+                "kw",
+                "ky",
+                "la",
+                "lb",
+                "lg",
+                "li",
+                "ln",
+                "lo",
+                "lt",
+                "lu",
+                "lv",
+                "mg",
+                "mh",
+                "mi",
+                "mk",
+                "ml",
+                "mn",
+                "mr",
+                "ms",
+                "mt",
+                "my",
+                "na",
+                "nb",
+                "nd",
+                "ne",
+                "ng",
+                "nl",
+                "nn",
+                "no",
+                "nr",
+                "nv",
+                "ny",
+                "oc",
+                "oj",
+                "om",
+                "or",
+                "os",
+                "pa",
+                "pi",
+                "pl",
+                "ps",
+                "pt",
+                "qu",
+                "rm",
+                "rn",
+                "ro",
+                "ru",
+                "rw",
+                "sa",
+                "sc",
+                "sd",
+                "se",
+                "sg",
+                "si",
+                "sk",
+                "sl",
+                "sm",
+                "sn",
+                "so",
+                "sq",
+                "sr",
+                "ss",
+                "st",
+                "su",
+                "sv",
+                "sw",
+                "ta",
+                "te",
+                "tg",
+                "th",
+                "ti",
+                "tk",
+                "tl",
+                "tn",
+                "to",
+                "tr",
+                "ts",
+                "tt",
+                "ty",
+                "ug",
+                "uk",
+                "ur",
+                "uz",
+                "ve",
+                "vi",
+                "vo",
+                "wa",
+                "wo",
+                "xh",
+                "yi",
+                "yo",
+                "za",
+                "zh",
+                "zu"
+               ],
+               "description": "Mastodon and Bluesky: what the text is written in, as two letters. People there can choose which languages they see."
+              },
+              "repost": {
+               "type": "object",
+               "required": [],
+               "additionalProperties": false,
+               "description": "Bluesky and Mastodon: the account reposts its own post once, later.",
+               "properties": {
+                "after_minutes": {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 10080,
+                 "description": "How long after the post, at least 60. 0 for no repost."
+                },
+                "at_likes": {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 1000000,
+                 "description": "Instead of after_minutes: once the post has so many likes, within 14 days. Only on Bluesky, Facebook, Instagram, Mastodon, Threads and YouTube; the others don’t tell us likes."
+                }
+               }
+              },
+              "poll": {
+               "type": "object",
+               "required": [
+                "answers"
+               ],
+               "additionalProperties": false,
+               "description": "Mastodon, Threads, LinkedIn, Telegram and Discord: a poll. The text is the question, on LinkedIn up to 140 characters. Not together with files.",
+               "properties": {
+                "answers": {
+                 "type": "array",
+                 "description": "2 or more. Mastodon takes 4 of 50 characters, Threads 4 of 25, LinkedIn 4 of 30, Telegram 12 of 100, Discord 10 of 55.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "hours": {
+                 "type": "integer",
+                 "minimum": 1,
+                 "maximum": 720,
+                 "description": "How long people can vote, 24 if not given. Threads decides itself. LinkedIn has 24, 72, 168 and 336, and takes the next longer one."
+                },
+                "multiple": {
+                 "type": "boolean",
+                 "description": "People may choose several answers. Not on Threads or LinkedIn."
+                }
+               }
+              },
+              "silent": {
+               "type": "boolean",
+               "description": "Telegram and Discord: send it without a sound."
+              },
+              "hide_link_preview": {
+               "type": "boolean",
+               "description": "Telegram, Facebook, LinkedIn, Bluesky and Discord: no preview of the links in the text."
+              },
+              "notify": {
+               "type": "boolean",
+               "description": "Discord: whoever the text mentions is notified, with @everyone the whole server. Without it nobody is."
+              },
+              "button_text": {
+               "type": "string",
+               "description": "Telegram: a button under the post, up to 40 characters. Not under several files."
+              },
+              "button_link": {
+               "type": "string",
+               "description": "Telegram: the page the button opens. Without it, the first link in the text."
+              },
+              "text_above": {
+               "type": "boolean",
+               "description": "Telegram: the text above the images and videos instead of under them."
+              },
+              "pin": {
+               "type": "boolean",
+               "description": "Telegram: pin the post once it’s out. The bot needs the right to edit messages in the channel, or to pin them in a group."
+              }
+             }
+            }
+           }
+          }
+         },
+         "thread": {
+          "type": "array",
+          "maxItems": 20,
+          "description": "Posts that follow the first one as a thread, in order. Only channels with threads get them; the others get the first post. Each has to fit the channel’s max_text.",
+          "items": {
+           "type": "string"
+          }
+         },
+         "first_comment": {
+          "type": "object",
+          "required": [
+           "text"
+          ],
+          "additionalProperties": false,
+          "description": "A comment from the same account under its own post, for example a link or more hashtags. Only channels with first_comments get it.",
+          "properties": {
+           "text": {
+            "type": "string",
+            "description": "Empty for none."
+           },
+           "after_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10080,
+            "description": "How long after the post. Right away when left out."
+           },
+           "at_likes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "Instead of after_minutes: once the post has so many likes, within 14 days. Only on Bluesky, Facebook, Instagram, Mastodon, Threads and YouTube; the others don’t tell us likes."
+           }
+          }
+         },
+         "media": {
+          "type": "array",
+          "description": "Images and videos, in order.",
+          "items": {
+           "type": "object",
+           "required": [],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "description": "From POST /v1/media or GET /v1/posts."
+            },
+            "url": {
+             "type": "string",
+             "description": "Instead of id: the public https address of the file itself, up to 10 in one call."
+            },
+            "alt": {
+             "type": "string",
+             "description": "What the picture or video shows, for people who can’t see it."
+            },
+            "in_post": {
+             "type": "integer",
+             "minimum": 1,
+             "maximum": 21,
+             "description": "Which post of the thread it goes in: 1 is the first post, and also where it goes when you leave this out. 2 is the first of `thread`. Later posts take only images."
+            },
+            "tag_people": {
+             "type": "array",
+             "description": "Instagram: up to 20 people tagged in it. A picture needs x and y, where the name sits; a video takes only names. Empty for none.",
+             "items": {
+              "type": "object",
+              "required": [
+               "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+               "name": {
+                "type": "string",
+                "description": "Their Instagram username."
+               },
+               "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "On a picture: 0 left, 1 right."
+               },
+               "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "On a picture: 0 top, 1 bottom."
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "time": {
+          "type": "string",
+          "description": "When it goes out, like 2027-01-15T09:00. Without an offset it’s the project’s time zone (see GET /v1/channels); 2027-01-15T09:00+01:00 works too. “now” posts it right away. “next” takes the next free one of your posting times."
+         },
+         "label": {
+          "type": "string",
+          "description": "One of labels from GET /v1/channels, by its name. Empty takes it off."
+         },
+         "save_as": {
+          "type": "string",
+          "enum": [
+           "draft",
+           "scheduled"
+          ],
+          "description": "Leave it out: with a time it’s scheduled, without one it’s a draft. “draft” with a time is a draft that sits at that time in the calendar."
+         }
+        },
+        "required": [
+         "text",
+         "channels"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "post": {
+           "type": "object",
+           "required": [
+            "id",
+            "status",
+            "time",
+            "text",
+            "label",
+            "client_approved",
+            "approval",
+            "thread",
+            "first_comment",
+            "media",
+            "channels"
+           ],
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "status": {
+             "type": "string",
+             "enum": [
+              "draft",
+              "scheduled",
+              "publishing",
+              "published",
+              "partial",
+              "failed"
+             ]
+            },
+            "time": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "text": {
+             "type": "string"
+            },
+            "label": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "client_approved": {
+             "type": [
+              "boolean",
+              "null"
+             ],
+             "description": "Whether the client said yes to it as it is now. false: it won’t go out before they do, and a change of its text, files or channels needs a new yes. null: this project doesn’t ask a client."
+            },
+            "approval": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "required": [
+              "state",
+              "note"
+             ],
+             "description": "sent_back: they want it changed first, and note says what. null: neither.",
+             "properties": {
+              "state": {
+               "type": "string",
+               "enum": [
+                "waiting",
+                "sent_back"
+               ]
+              },
+              "note": {
+               "type": [
+                "string",
+                "null"
+               ]
+              }
+             }
+            },
+            "thread": {
+             "type": "array",
+             "description": "The posts that follow it.",
+             "items": {
+              "type": "string"
+             }
+            },
+            "first_comment": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "required": [
+              "text",
+              "after_minutes",
+              "at_likes"
+             ],
+             "properties": {
+              "text": {
+               "type": "string"
+              },
+              "after_minutes": {
+               "type": "number"
+              },
+              "at_likes": {
+               "type": [
+                "number",
+                "null"
+               ]
+              }
+             }
+            },
+            "media": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "id",
+               "kind",
+               "name",
+               "alt",
+               "in_post",
+               "tag_people"
+              ],
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "kind": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "alt": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "in_post": {
+                "type": "integer"
+               },
+               "tag_people": {
+                "type": "array",
+                "description": "People tagged on Instagram.",
+                "items": {
+                 "type": "object",
+                 "required": [
+                  "name"
+                 ],
+                 "properties": {
+                  "name": {
+                   "type": "string"
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "channels": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "id",
+               "network",
+               "name",
+               "status",
+               "own_text",
+               "own_first_comment",
+               "time",
+               "later_minutes",
+               "first_comment",
+               "repost",
+               "left_out",
+               "options",
+               "link",
+               "published_at",
+               "error",
+               "remarks",
+               "link_clicks",
+               "numbers"
+              ],
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "network": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               },
+               "own_text": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "own_first_comment": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Empty: none on this channel."
+               },
+               "time": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "When it goes out there, or was planned to."
+               },
+               "later_minutes": {
+                "type": "integer",
+                "description": "How long after the post’s time was chosen for it."
+               },
+               "first_comment": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "status",
+                 "time",
+                 "at_likes",
+                 "reason"
+                ],
+                "description": "What became of the first comment, once the post is out. unsure: it may be there, so it isn’t sent again.",
+                "properties": {
+                 "status": {
+                  "type": "string",
+                  "enum": [
+                   "waiting",
+                   "sending",
+                   "out",
+                   "failed",
+                   "unsure",
+                   "missed"
+                  ],
+                  "description": "missed: the post never got the likes it waited for."
+                 },
+                 "time": {
+                  "type": [
+                   "string",
+                   "null"
+                  ],
+                  "description": "null while it waits for likes."
+                 },
+                 "at_likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "reason": {
+                  "type": [
+                   "string",
+                   "null"
+                  ]
+                 }
+                }
+               },
+               "repost": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "status",
+                 "time",
+                 "at_likes",
+                 "reason"
+                ],
+                "description": "What became of the repost, once the post is out.",
+                "properties": {
+                 "status": {
+                  "type": "string",
+                  "enum": [
+                   "waiting",
+                   "sending",
+                   "out",
+                   "failed",
+                   "unsure",
+                   "missed"
+                  ],
+                  "description": "missed: the post never got the likes it waited for."
+                 },
+                 "time": {
+                  "type": [
+                   "string",
+                   "null"
+                  ],
+                  "description": "null while it waits for likes."
+                 },
+                 "at_likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "reason": {
+                  "type": [
+                   "string",
+                   "null"
+                  ]
+                 }
+                }
+               },
+               "left_out": {
+                "type": "array",
+                "description": "Media ids it goes without.",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "options": {
+                "type": "object"
+               },
+               "link": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Where it is live."
+               },
+               "published_at": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "error": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Why it didn’t go out."
+               },
+               "remarks": {
+                "type": "array",
+                "description": "What didn’t work although it’s out, such as the rest of a thread.",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "link_clicks": {
+                "type": [
+                 "number",
+                 "null"
+                ],
+                "description": "How often people pressed its links. null: they aren’t counted."
+               },
+               "numbers": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "views",
+                 "likes",
+                 "comments",
+                 "shares",
+                 "as_of"
+                ],
+                "description": "What people did with it so far. null: the network doesn’t tell us (Pinterest, Telegram, Discord, WordPress and Ghost never do), or not yet. Networks count differently, so compare posts within one network and never add up numbers from several.",
+                "properties": {
+                 "views": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "comments": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "shares": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "as_of": {
+                  "type": "string"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "problems": {
+           "type": "array",
+           "description": "What stops it from going out.",
+           "items": {
+            "type": "object",
+            "required": [
+             "channel_id",
+             "network",
+             "text"
+            ],
+            "properties": {
+             "channel_id": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "network": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "notes": {
+           "type": "array",
+           "description": "Good to know. These stop nothing.",
+           "items": {
+            "type": "object",
+            "required": [
+             "channel_id",
+             "network",
+             "text"
+            ],
+            "properties": {
+             "channel_id": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "network": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "post",
+          "problems",
+          "notes"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/posts/check": {
+   "post": {
+    "operationId": "checkPost",
+    "summary": "Check a post",
+    "description": "Checks a post against the rules of every channel it’s for, as Postaluma’s own editor does, and says what a network would refuse. Saves nothing.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "The text for all channels."
+         },
+         "channels": {
+          "type": "array",
+          "description": "Where it should go.",
+          "items": {
+           "type": "object",
+           "required": [
+            "id"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "description": "The channel’s id, from GET /v1/channels."
+            },
+            "text": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "This channel’s own text. Leave it out to use the post’s text. When changing a post: null to use the post’s text again."
+            },
+            "first_comment": {
+             "type": "string",
+             "description": "This channel’s own first comment, instead of the post’s. Empty: none on this channel."
+            },
+            "later_minutes": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 10080,
+             "description": "How long after the post’s time it goes out on this channel. 0: at that time, with the others. Whoever goes first always goes at the post’s time."
+            },
+            "leave_out": {
+             "type": "array",
+             "description": "Media ids this channel goes without, for example when it takes fewer pictures than the others.",
+             "items": {
+              "type": "string"
+             }
+            },
+            "options": {
+             "type": "object",
+             "required": [],
+             "additionalProperties": false,
+             "description": "Settings only this channel’s network has.",
+             "properties": {
+              "format": {
+               "type": "string",
+               "enum": [
+                "feed",
+                "story",
+                "reel"
+               ],
+               "description": "Instagram: feed or story. Facebook: feed, reel or story. A story is one image or an upright video, and its text stays out."
+              },
+              "share_to_feed": {
+               "type": "boolean",
+               "description": "Instagram: show a reel in the profile grid too."
+              },
+              "trial_reel": {
+               "type": "string",
+               "enum": [
+                "manual",
+                "auto"
+               ],
+               "description": "Instagram, one video: show the reel only to people who don’t follow the account at first. manual: somebody has to show it to followers, in Instagram. auto: Instagram does if it does well."
+              },
+              "collaborators": {
+               "type": "array",
+               "description": "Instagram posts and reels: up to 3 usernames invited as collaborators. The post shows on their profiles too once they accept.",
+               "items": {
+                "type": "string"
+               }
+              },
+              "song": {
+               "type": "object",
+               "required": [
+                "id"
+               ],
+               "additionalProperties": false,
+               "description": "Instagram reels: a song from Instagram’s library over the video. Tell them which one you took, so they can listen to it first.",
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "description": "From GET /v1/songs. Empty takes the song off."
+                },
+                "title": {
+                 "type": "string",
+                 "description": "As GET /v1/songs gave it."
+                },
+                "artist": {
+                 "type": "string",
+                 "description": "As GET /v1/songs gave it."
+                },
+                "video_volume": {
+                 "type": "integer",
+                 "minimum": 1,
+                 "maximum": 100,
+                 "description": "How loud the video’s own sound stays. As it is when left out."
+                }
+               }
+              },
+              "title": {
+               "type": "string",
+               "description": "YouTube: the video’s title, required, up to 100 characters. TikTok: the title of a photo post, up to 90. Pinterest: the Pin’s title, up to 100. WordPress, Ghost and Dev.to: the article’s title, up to 200, on Dev.to 128 without its spaces; when left out it’s the text’s first line. LinkedIn: the title over pictures shown as pages, up to 100; the text’s first line when left out."
+              },
+              "link": {
+               "type": "string",
+               "description": "Pinterest: the page the Pin leads to. When left out it’s the first link in the text."
+              },
+              "privacy": {
+               "type": "string",
+               "enum": [
+                "public",
+                "unlisted",
+                "private"
+               ],
+               "description": "YouTube: who can watch it. Public when left out."
+              },
+              "tags": {
+               "type": "array",
+               "description": "YouTube, WordPress, Ghost and Dev.to: tags. Dev.to takes four, each one word of small letters.",
+               "items": {
+                "type": "string"
+               }
+              },
+              "original_link": {
+               "type": "string",
+               "description": "Dev.to: where the article was published first, when it’s also somewhere else. Search engines then show that one."
+              },
+              "site_category": {
+               "type": "string",
+               "description": "WordPress: the name of a category that is on the site already. The site’s usual one when left out."
+              },
+              "category": {
+               "type": "string",
+               "enum": [
+                "Film & Animation",
+                "Autos & Vehicles",
+                "Music",
+                "Pets & Animals",
+                "Sports",
+                "Travel & Events",
+                "Gaming",
+                "People & Blogs",
+                "Comedy",
+                "Entertainment",
+                "News & Politics",
+                "Howto & Style",
+                "Education",
+                "Science & Technology",
+                "Nonprofits & Activism"
+               ],
+               "description": "YouTube: the category. YouTube picks when left out."
+              },
+              "notify_subscribers": {
+               "type": "boolean",
+               "description": "YouTube: false to publish without telling the subscribers. They are told when left out."
+              },
+              "made_for_kids": {
+               "type": "boolean",
+               "description": "YouTube: the video is made for children."
+              },
+              "paid_promotion": {
+               "type": "boolean",
+               "description": "YouTube: somebody paid for it."
+              },
+              "ai_generated": {
+               "type": "boolean",
+               "description": "YouTube, TikTok and Instagram: it shows realistic scenes made or changed with AI. Facebook and Threads: the post has content made with AI. Not for stories. Dev.to: the article was partly made with AI."
+              },
+              "visibility": {
+               "type": "string",
+               "enum": [
+                "public",
+                "unlisted",
+                "private"
+               ],
+               "description": "Mastodon: who can see it."
+              },
+              "connections_only": {
+               "type": "boolean",
+               "description": "Not on a Page."
+              },
+              "as_pages": {
+               "type": "boolean",
+               "description": "LinkedIn: several pictures become pages to swipe through, as a document, instead of a grid. Good for slides. Their alt text doesn’t go with them."
+              },
+              "content_warning": {
+               "type": "string",
+               "description": "Mastodon: hides the post behind this warning."
+              },
+              "replies_from": {
+               "type": "string",
+               "enum": [
+                "followers",
+                "following",
+                "mentioned",
+                "nobody"
+               ],
+               "description": "Threads and Bluesky: who can reply. following: people the account follows. nobody: Bluesky only."
+              },
+              "topic": {
+               "type": "string",
+               "description": "Threads: the one topic the post is about, up to 50 characters, without # and without . or &."
+              },
+              "hide_media": {
+               "type": "boolean",
+               "description": "Threads and Mastodon: pictures and videos stay blurred until somebody presses them, for spoilers or sensitive scenes."
+              },
+              "language": {
+               "type": "string",
+               "enum": [
+                "aa",
+                "ab",
+                "ae",
+                "af",
+                "ak",
+                "am",
+                "an",
+                "ar",
+                "as",
+                "av",
+                "ay",
+                "az",
+                "ba",
+                "be",
+                "bg",
+                "bi",
+                "bm",
+                "bn",
+                "bo",
+                "br",
+                "bs",
+                "ca",
+                "ce",
+                "ch",
+                "co",
+                "cr",
+                "cs",
+                "cu",
+                "cv",
+                "cy",
+                "da",
+                "de",
+                "dv",
+                "dz",
+                "ee",
+                "el",
+                "en",
+                "eo",
+                "es",
+                "et",
+                "eu",
+                "fa",
+                "ff",
+                "fi",
+                "fj",
+                "fo",
+                "fr",
+                "fy",
+                "ga",
+                "gd",
+                "gl",
+                "gu",
+                "gv",
+                "ha",
+                "he",
+                "hi",
+                "ho",
+                "hr",
+                "ht",
+                "hu",
+                "hy",
+                "hz",
+                "ia",
+                "id",
+                "ie",
+                "ig",
+                "ii",
+                "ik",
+                "io",
+                "is",
+                "it",
+                "iu",
+                "ja",
+                "jv",
+                "ka",
+                "kg",
+                "ki",
+                "kj",
+                "kk",
+                "kl",
+                "km",
+                "kn",
+                "ko",
+                "kr",
+                "ks",
+                "ku",
+                "kv",
+                "kw",
+                "ky",
+                "la",
+                "lb",
+                "lg",
+                "li",
+                "ln",
+                "lo",
+                "lt",
+                "lu",
+                "lv",
+                "mg",
+                "mh",
+                "mi",
+                "mk",
+                "ml",
+                "mn",
+                "mr",
+                "ms",
+                "mt",
+                "my",
+                "na",
+                "nb",
+                "nd",
+                "ne",
+                "ng",
+                "nl",
+                "nn",
+                "no",
+                "nr",
+                "nv",
+                "ny",
+                "oc",
+                "oj",
+                "om",
+                "or",
+                "os",
+                "pa",
+                "pi",
+                "pl",
+                "ps",
+                "pt",
+                "qu",
+                "rm",
+                "rn",
+                "ro",
+                "ru",
+                "rw",
+                "sa",
+                "sc",
+                "sd",
+                "se",
+                "sg",
+                "si",
+                "sk",
+                "sl",
+                "sm",
+                "sn",
+                "so",
+                "sq",
+                "sr",
+                "ss",
+                "st",
+                "su",
+                "sv",
+                "sw",
+                "ta",
+                "te",
+                "tg",
+                "th",
+                "ti",
+                "tk",
+                "tl",
+                "tn",
+                "to",
+                "tr",
+                "ts",
+                "tt",
+                "ty",
+                "ug",
+                "uk",
+                "ur",
+                "uz",
+                "ve",
+                "vi",
+                "vo",
+                "wa",
+                "wo",
+                "xh",
+                "yi",
+                "yo",
+                "za",
+                "zh",
+                "zu"
+               ],
+               "description": "Mastodon and Bluesky: what the text is written in, as two letters. People there can choose which languages they see."
+              },
+              "repost": {
+               "type": "object",
+               "required": [],
+               "additionalProperties": false,
+               "description": "Bluesky and Mastodon: the account reposts its own post once, later.",
+               "properties": {
+                "after_minutes": {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 10080,
+                 "description": "How long after the post, at least 60. 0 for no repost."
+                },
+                "at_likes": {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 1000000,
+                 "description": "Instead of after_minutes: once the post has so many likes, within 14 days. Only on Bluesky, Facebook, Instagram, Mastodon, Threads and YouTube; the others don’t tell us likes."
+                }
+               }
+              },
+              "poll": {
+               "type": "object",
+               "required": [
+                "answers"
+               ],
+               "additionalProperties": false,
+               "description": "Mastodon, Threads, LinkedIn, Telegram and Discord: a poll. The text is the question, on LinkedIn up to 140 characters. Not together with files.",
+               "properties": {
+                "answers": {
+                 "type": "array",
+                 "description": "2 or more. Mastodon takes 4 of 50 characters, Threads 4 of 25, LinkedIn 4 of 30, Telegram 12 of 100, Discord 10 of 55.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "hours": {
+                 "type": "integer",
+                 "minimum": 1,
+                 "maximum": 720,
+                 "description": "How long people can vote, 24 if not given. Threads decides itself. LinkedIn has 24, 72, 168 and 336, and takes the next longer one."
+                },
+                "multiple": {
+                 "type": "boolean",
+                 "description": "People may choose several answers. Not on Threads or LinkedIn."
+                }
+               }
+              },
+              "silent": {
+               "type": "boolean",
+               "description": "Telegram and Discord: send it without a sound."
+              },
+              "hide_link_preview": {
+               "type": "boolean",
+               "description": "Telegram, Facebook, LinkedIn, Bluesky and Discord: no preview of the links in the text."
+              },
+              "notify": {
+               "type": "boolean",
+               "description": "Discord: whoever the text mentions is notified, with @everyone the whole server. Without it nobody is."
+              },
+              "button_text": {
+               "type": "string",
+               "description": "Telegram: a button under the post, up to 40 characters. Not under several files."
+              },
+              "button_link": {
+               "type": "string",
+               "description": "Telegram: the page the button opens. Without it, the first link in the text."
+              },
+              "text_above": {
+               "type": "boolean",
+               "description": "Telegram: the text above the images and videos instead of under them."
+              },
+              "pin": {
+               "type": "boolean",
+               "description": "Telegram: pin the post once it’s out. The bot needs the right to edit messages in the channel, or to pin them in a group."
+              }
+             }
+            }
+           }
+          }
+         },
+         "thread": {
+          "type": "array",
+          "maxItems": 20,
+          "description": "Posts that follow the first one as a thread, in order. Only channels with threads get them; the others get the first post. Each has to fit the channel’s max_text.",
+          "items": {
+           "type": "string"
+          }
+         },
+         "first_comment": {
+          "type": "object",
+          "required": [
+           "text"
+          ],
+          "additionalProperties": false,
+          "description": "A comment from the same account under its own post, for example a link or more hashtags. Only channels with first_comments get it.",
+          "properties": {
+           "text": {
+            "type": "string",
+            "description": "Empty for none."
+           },
+           "after_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10080,
+            "description": "How long after the post. Right away when left out."
+           },
+           "at_likes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "Instead of after_minutes: once the post has so many likes, within 14 days. Only on Bluesky, Facebook, Instagram, Mastodon, Threads and YouTube; the others don’t tell us likes."
+           }
+          }
+         },
+         "media": {
+          "type": "array",
+          "description": "Images and videos, in order. Only with an id: checking saves nothing.",
+          "items": {
+           "type": "object",
+           "required": [],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "description": "From POST /v1/media or GET /v1/posts."
+            },
+            "url": {
+             "type": "string",
+             "description": "Instead of id: the public https address of the file itself, up to 10 in one call."
+            },
+            "alt": {
+             "type": "string",
+             "description": "What the picture or video shows, for people who can’t see it."
+            },
+            "in_post": {
+             "type": "integer",
+             "minimum": 1,
+             "maximum": 21,
+             "description": "Which post of the thread it goes in: 1 is the first post, and also where it goes when you leave this out. 2 is the first of `thread`. Later posts take only images."
+            },
+            "tag_people": {
+             "type": "array",
+             "description": "Instagram: up to 20 people tagged in it. A picture needs x and y, where the name sits; a video takes only names. Empty for none.",
+             "items": {
+              "type": "object",
+              "required": [
+               "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+               "name": {
+                "type": "string",
+                "description": "Their Instagram username."
+               },
+               "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "On a picture: 0 left, 1 right."
+               },
+               "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "On a picture: 0 top, 1 bottom."
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "time": {
+          "type": "string",
+          "description": "When it goes out, like 2027-01-15T09:00. Without an offset it’s the project’s time zone (see GET /v1/channels); 2027-01-15T09:00+01:00 works too. “now” posts it right away. “next” takes the next free one of your posting times."
+         }
+        },
+        "required": [
+         "channels"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "problems": {
+           "type": "array",
+           "description": "What stops it from going out.",
+           "items": {
+            "type": "object",
+            "required": [
+             "channel_id",
+             "network",
+             "text"
+            ],
+            "properties": {
+             "channel_id": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "network": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "notes": {
+           "type": "array",
+           "description": "Good to know. These stop nothing.",
+           "items": {
+            "type": "object",
+            "required": [
+             "channel_id",
+             "network",
+             "text"
+            ],
+            "properties": {
+             "channel_id": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "network": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "ok",
+          "problems",
+          "notes"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/posts/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "operationId": "getPost",
+    "summary": "One post",
+    "description": "Its status, and on every channel the link, the numbers or why it failed.",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "post": {
+           "type": "object",
+           "required": [
+            "id",
+            "status",
+            "time",
+            "text",
+            "label",
+            "client_approved",
+            "approval",
+            "thread",
+            "first_comment",
+            "media",
+            "channels"
+           ],
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "status": {
+             "type": "string",
+             "enum": [
+              "draft",
+              "scheduled",
+              "publishing",
+              "published",
+              "partial",
+              "failed"
+             ]
+            },
+            "time": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "text": {
+             "type": "string"
+            },
+            "label": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "client_approved": {
+             "type": [
+              "boolean",
+              "null"
+             ],
+             "description": "Whether the client said yes to it as it is now. false: it won’t go out before they do, and a change of its text, files or channels needs a new yes. null: this project doesn’t ask a client."
+            },
+            "approval": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "required": [
+              "state",
+              "note"
+             ],
+             "description": "sent_back: they want it changed first, and note says what. null: neither.",
+             "properties": {
+              "state": {
+               "type": "string",
+               "enum": [
+                "waiting",
+                "sent_back"
+               ]
+              },
+              "note": {
+               "type": [
+                "string",
+                "null"
+               ]
+              }
+             }
+            },
+            "thread": {
+             "type": "array",
+             "description": "The posts that follow it.",
+             "items": {
+              "type": "string"
+             }
+            },
+            "first_comment": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "required": [
+              "text",
+              "after_minutes",
+              "at_likes"
+             ],
+             "properties": {
+              "text": {
+               "type": "string"
+              },
+              "after_minutes": {
+               "type": "number"
+              },
+              "at_likes": {
+               "type": [
+                "number",
+                "null"
+               ]
+              }
+             }
+            },
+            "media": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "id",
+               "kind",
+               "name",
+               "alt",
+               "in_post",
+               "tag_people"
+              ],
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "kind": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "alt": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "in_post": {
+                "type": "integer"
+               },
+               "tag_people": {
+                "type": "array",
+                "description": "People tagged on Instagram.",
+                "items": {
+                 "type": "object",
+                 "required": [
+                  "name"
+                 ],
+                 "properties": {
+                  "name": {
+                   "type": "string"
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "channels": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "id",
+               "network",
+               "name",
+               "status",
+               "own_text",
+               "own_first_comment",
+               "time",
+               "later_minutes",
+               "first_comment",
+               "repost",
+               "left_out",
+               "options",
+               "link",
+               "published_at",
+               "error",
+               "remarks",
+               "link_clicks",
+               "numbers"
+              ],
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "network": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               },
+               "own_text": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "own_first_comment": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Empty: none on this channel."
+               },
+               "time": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "When it goes out there, or was planned to."
+               },
+               "later_minutes": {
+                "type": "integer",
+                "description": "How long after the post’s time was chosen for it."
+               },
+               "first_comment": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "status",
+                 "time",
+                 "at_likes",
+                 "reason"
+                ],
+                "description": "What became of the first comment, once the post is out. unsure: it may be there, so it isn’t sent again.",
+                "properties": {
+                 "status": {
+                  "type": "string",
+                  "enum": [
+                   "waiting",
+                   "sending",
+                   "out",
+                   "failed",
+                   "unsure",
+                   "missed"
+                  ],
+                  "description": "missed: the post never got the likes it waited for."
+                 },
+                 "time": {
+                  "type": [
+                   "string",
+                   "null"
+                  ],
+                  "description": "null while it waits for likes."
+                 },
+                 "at_likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "reason": {
+                  "type": [
+                   "string",
+                   "null"
+                  ]
+                 }
+                }
+               },
+               "repost": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "status",
+                 "time",
+                 "at_likes",
+                 "reason"
+                ],
+                "description": "What became of the repost, once the post is out.",
+                "properties": {
+                 "status": {
+                  "type": "string",
+                  "enum": [
+                   "waiting",
+                   "sending",
+                   "out",
+                   "failed",
+                   "unsure",
+                   "missed"
+                  ],
+                  "description": "missed: the post never got the likes it waited for."
+                 },
+                 "time": {
+                  "type": [
+                   "string",
+                   "null"
+                  ],
+                  "description": "null while it waits for likes."
+                 },
+                 "at_likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "reason": {
+                  "type": [
+                   "string",
+                   "null"
+                  ]
+                 }
+                }
+               },
+               "left_out": {
+                "type": "array",
+                "description": "Media ids it goes without.",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "options": {
+                "type": "object"
+               },
+               "link": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Where it is live."
+               },
+               "published_at": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "error": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Why it didn’t go out."
+               },
+               "remarks": {
+                "type": "array",
+                "description": "What didn’t work although it’s out, such as the rest of a thread.",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "link_clicks": {
+                "type": [
+                 "number",
+                 "null"
+                ],
+                "description": "How often people pressed its links. null: they aren’t counted."
+               },
+               "numbers": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "views",
+                 "likes",
+                 "comments",
+                 "shares",
+                 "as_of"
+                ],
+                "description": "What people did with it so far. null: the network doesn’t tell us (Pinterest, Telegram, Discord, WordPress and Ghost never do), or not yet. Networks count differently, so compare posts within one network and never add up numbers from several.",
+                "properties": {
+                 "views": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "comments": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "shares": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "as_of": {
+                  "type": "string"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "post"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updatePost",
+    "summary": "Change or move a post",
+    "description": "Changes a planned post or a draft. What you leave out stays as it is. A draft stays a draft unless save_as is “scheduled”.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "The new text for all channels. A channel with a text of its own keeps it."
+         },
+         "channels": {
+          "type": "array",
+          "description": "All channels it should go to: one you leave out is taken off the post. For a channel it already has, the text and options you leave out stay.",
+          "items": {
+           "type": "object",
+           "required": [
+            "id"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "description": "The channel’s id, from GET /v1/channels."
+            },
+            "text": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "This channel’s own text. Leave it out to use the post’s text. When changing a post: null to use the post’s text again."
+            },
+            "first_comment": {
+             "type": "string",
+             "description": "This channel’s own first comment, instead of the post’s. Empty: none on this channel."
+            },
+            "later_minutes": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 10080,
+             "description": "How long after the post’s time it goes out on this channel. 0: at that time, with the others. Whoever goes first always goes at the post’s time."
+            },
+            "leave_out": {
+             "type": "array",
+             "description": "Media ids this channel goes without, for example when it takes fewer pictures than the others.",
+             "items": {
+              "type": "string"
+             }
+            },
+            "options": {
+             "type": "object",
+             "required": [],
+             "additionalProperties": false,
+             "description": "Settings only this channel’s network has.",
+             "properties": {
+              "format": {
+               "type": "string",
+               "enum": [
+                "feed",
+                "story",
+                "reel"
+               ],
+               "description": "Instagram: feed or story. Facebook: feed, reel or story. A story is one image or an upright video, and its text stays out."
+              },
+              "share_to_feed": {
+               "type": "boolean",
+               "description": "Instagram: show a reel in the profile grid too."
+              },
+              "trial_reel": {
+               "type": "string",
+               "enum": [
+                "manual",
+                "auto"
+               ],
+               "description": "Instagram, one video: show the reel only to people who don’t follow the account at first. manual: somebody has to show it to followers, in Instagram. auto: Instagram does if it does well."
+              },
+              "collaborators": {
+               "type": "array",
+               "description": "Instagram posts and reels: up to 3 usernames invited as collaborators. The post shows on their profiles too once they accept.",
+               "items": {
+                "type": "string"
+               }
+              },
+              "song": {
+               "type": "object",
+               "required": [
+                "id"
+               ],
+               "additionalProperties": false,
+               "description": "Instagram reels: a song from Instagram’s library over the video. Tell them which one you took, so they can listen to it first.",
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "description": "From GET /v1/songs. Empty takes the song off."
+                },
+                "title": {
+                 "type": "string",
+                 "description": "As GET /v1/songs gave it."
+                },
+                "artist": {
+                 "type": "string",
+                 "description": "As GET /v1/songs gave it."
+                },
+                "video_volume": {
+                 "type": "integer",
+                 "minimum": 1,
+                 "maximum": 100,
+                 "description": "How loud the video’s own sound stays. As it is when left out."
+                }
+               }
+              },
+              "title": {
+               "type": "string",
+               "description": "YouTube: the video’s title, required, up to 100 characters. TikTok: the title of a photo post, up to 90. Pinterest: the Pin’s title, up to 100. WordPress, Ghost and Dev.to: the article’s title, up to 200, on Dev.to 128 without its spaces; when left out it’s the text’s first line. LinkedIn: the title over pictures shown as pages, up to 100; the text’s first line when left out."
+              },
+              "link": {
+               "type": "string",
+               "description": "Pinterest: the page the Pin leads to. When left out it’s the first link in the text."
+              },
+              "privacy": {
+               "type": "string",
+               "enum": [
+                "public",
+                "unlisted",
+                "private"
+               ],
+               "description": "YouTube: who can watch it. Public when left out."
+              },
+              "tags": {
+               "type": "array",
+               "description": "YouTube, WordPress, Ghost and Dev.to: tags. Dev.to takes four, each one word of small letters.",
+               "items": {
+                "type": "string"
+               }
+              },
+              "original_link": {
+               "type": "string",
+               "description": "Dev.to: where the article was published first, when it’s also somewhere else. Search engines then show that one."
+              },
+              "site_category": {
+               "type": "string",
+               "description": "WordPress: the name of a category that is on the site already. The site’s usual one when left out."
+              },
+              "category": {
+               "type": "string",
+               "enum": [
+                "Film & Animation",
+                "Autos & Vehicles",
+                "Music",
+                "Pets & Animals",
+                "Sports",
+                "Travel & Events",
+                "Gaming",
+                "People & Blogs",
+                "Comedy",
+                "Entertainment",
+                "News & Politics",
+                "Howto & Style",
+                "Education",
+                "Science & Technology",
+                "Nonprofits & Activism"
+               ],
+               "description": "YouTube: the category. YouTube picks when left out."
+              },
+              "notify_subscribers": {
+               "type": "boolean",
+               "description": "YouTube: false to publish without telling the subscribers. They are told when left out."
+              },
+              "made_for_kids": {
+               "type": "boolean",
+               "description": "YouTube: the video is made for children."
+              },
+              "paid_promotion": {
+               "type": "boolean",
+               "description": "YouTube: somebody paid for it."
+              },
+              "ai_generated": {
+               "type": "boolean",
+               "description": "YouTube, TikTok and Instagram: it shows realistic scenes made or changed with AI. Facebook and Threads: the post has content made with AI. Not for stories. Dev.to: the article was partly made with AI."
+              },
+              "visibility": {
+               "type": "string",
+               "enum": [
+                "public",
+                "unlisted",
+                "private"
+               ],
+               "description": "Mastodon: who can see it."
+              },
+              "connections_only": {
+               "type": "boolean",
+               "description": "Not on a Page."
+              },
+              "as_pages": {
+               "type": "boolean",
+               "description": "LinkedIn: several pictures become pages to swipe through, as a document, instead of a grid. Good for slides. Their alt text doesn’t go with them."
+              },
+              "content_warning": {
+               "type": "string",
+               "description": "Mastodon: hides the post behind this warning."
+              },
+              "replies_from": {
+               "type": "string",
+               "enum": [
+                "followers",
+                "following",
+                "mentioned",
+                "nobody"
+               ],
+               "description": "Threads and Bluesky: who can reply. following: people the account follows. nobody: Bluesky only."
+              },
+              "topic": {
+               "type": "string",
+               "description": "Threads: the one topic the post is about, up to 50 characters, without # and without . or &."
+              },
+              "hide_media": {
+               "type": "boolean",
+               "description": "Threads and Mastodon: pictures and videos stay blurred until somebody presses them, for spoilers or sensitive scenes."
+              },
+              "language": {
+               "type": "string",
+               "enum": [
+                "aa",
+                "ab",
+                "ae",
+                "af",
+                "ak",
+                "am",
+                "an",
+                "ar",
+                "as",
+                "av",
+                "ay",
+                "az",
+                "ba",
+                "be",
+                "bg",
+                "bi",
+                "bm",
+                "bn",
+                "bo",
+                "br",
+                "bs",
+                "ca",
+                "ce",
+                "ch",
+                "co",
+                "cr",
+                "cs",
+                "cu",
+                "cv",
+                "cy",
+                "da",
+                "de",
+                "dv",
+                "dz",
+                "ee",
+                "el",
+                "en",
+                "eo",
+                "es",
+                "et",
+                "eu",
+                "fa",
+                "ff",
+                "fi",
+                "fj",
+                "fo",
+                "fr",
+                "fy",
+                "ga",
+                "gd",
+                "gl",
+                "gu",
+                "gv",
+                "ha",
+                "he",
+                "hi",
+                "ho",
+                "hr",
+                "ht",
+                "hu",
+                "hy",
+                "hz",
+                "ia",
+                "id",
+                "ie",
+                "ig",
+                "ii",
+                "ik",
+                "io",
+                "is",
+                "it",
+                "iu",
+                "ja",
+                "jv",
+                "ka",
+                "kg",
+                "ki",
+                "kj",
+                "kk",
+                "kl",
+                "km",
+                "kn",
+                "ko",
+                "kr",
+                "ks",
+                "ku",
+                "kv",
+                "kw",
+                "ky",
+                "la",
+                "lb",
+                "lg",
+                "li",
+                "ln",
+                "lo",
+                "lt",
+                "lu",
+                "lv",
+                "mg",
+                "mh",
+                "mi",
+                "mk",
+                "ml",
+                "mn",
+                "mr",
+                "ms",
+                "mt",
+                "my",
+                "na",
+                "nb",
+                "nd",
+                "ne",
+                "ng",
+                "nl",
+                "nn",
+                "no",
+                "nr",
+                "nv",
+                "ny",
+                "oc",
+                "oj",
+                "om",
+                "or",
+                "os",
+                "pa",
+                "pi",
+                "pl",
+                "ps",
+                "pt",
+                "qu",
+                "rm",
+                "rn",
+                "ro",
+                "ru",
+                "rw",
+                "sa",
+                "sc",
+                "sd",
+                "se",
+                "sg",
+                "si",
+                "sk",
+                "sl",
+                "sm",
+                "sn",
+                "so",
+                "sq",
+                "sr",
+                "ss",
+                "st",
+                "su",
+                "sv",
+                "sw",
+                "ta",
+                "te",
+                "tg",
+                "th",
+                "ti",
+                "tk",
+                "tl",
+                "tn",
+                "to",
+                "tr",
+                "ts",
+                "tt",
+                "ty",
+                "ug",
+                "uk",
+                "ur",
+                "uz",
+                "ve",
+                "vi",
+                "vo",
+                "wa",
+                "wo",
+                "xh",
+                "yi",
+                "yo",
+                "za",
+                "zh",
+                "zu"
+               ],
+               "description": "Mastodon and Bluesky: what the text is written in, as two letters. People there can choose which languages they see."
+              },
+              "repost": {
+               "type": "object",
+               "required": [],
+               "additionalProperties": false,
+               "description": "Bluesky and Mastodon: the account reposts its own post once, later.",
+               "properties": {
+                "after_minutes": {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 10080,
+                 "description": "How long after the post, at least 60. 0 for no repost."
+                },
+                "at_likes": {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 1000000,
+                 "description": "Instead of after_minutes: once the post has so many likes, within 14 days. Only on Bluesky, Facebook, Instagram, Mastodon, Threads and YouTube; the others don’t tell us likes."
+                }
+               }
+              },
+              "poll": {
+               "type": "object",
+               "required": [
+                "answers"
+               ],
+               "additionalProperties": false,
+               "description": "Mastodon, Threads, LinkedIn, Telegram and Discord: a poll. The text is the question, on LinkedIn up to 140 characters. Not together with files.",
+               "properties": {
+                "answers": {
+                 "type": "array",
+                 "description": "2 or more. Mastodon takes 4 of 50 characters, Threads 4 of 25, LinkedIn 4 of 30, Telegram 12 of 100, Discord 10 of 55.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "hours": {
+                 "type": "integer",
+                 "minimum": 1,
+                 "maximum": 720,
+                 "description": "How long people can vote, 24 if not given. Threads decides itself. LinkedIn has 24, 72, 168 and 336, and takes the next longer one."
+                },
+                "multiple": {
+                 "type": "boolean",
+                 "description": "People may choose several answers. Not on Threads or LinkedIn."
+                }
+               }
+              },
+              "silent": {
+               "type": "boolean",
+               "description": "Telegram and Discord: send it without a sound."
+              },
+              "hide_link_preview": {
+               "type": "boolean",
+               "description": "Telegram, Facebook, LinkedIn, Bluesky and Discord: no preview of the links in the text."
+              },
+              "notify": {
+               "type": "boolean",
+               "description": "Discord: whoever the text mentions is notified, with @everyone the whole server. Without it nobody is."
+              },
+              "button_text": {
+               "type": "string",
+               "description": "Telegram: a button under the post, up to 40 characters. Not under several files."
+              },
+              "button_link": {
+               "type": "string",
+               "description": "Telegram: the page the button opens. Without it, the first link in the text."
+              },
+              "text_above": {
+               "type": "boolean",
+               "description": "Telegram: the text above the images and videos instead of under them."
+              },
+              "pin": {
+               "type": "boolean",
+               "description": "Telegram: pin the post once it’s out. The bot needs the right to edit messages in the channel, or to pin them in a group."
+              }
+             }
+            }
+           }
+          }
+         },
+         "thread": {
+          "type": "array",
+          "maxItems": 20,
+          "description": "All posts that follow the first one, in order. Empty for none.",
+          "items": {
+           "type": "string"
+          }
+         },
+         "first_comment": {
+          "type": "object",
+          "required": [
+           "text"
+          ],
+          "additionalProperties": false,
+          "description": "A comment from the same account under its own post, for example a link or more hashtags. Only channels with first_comments get it. Empty text for none.",
+          "properties": {
+           "text": {
+            "type": "string",
+            "description": "Empty for none."
+           },
+           "after_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10080,
+            "description": "How long after the post. Right away when left out."
+           },
+           "at_likes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "Instead of after_minutes: once the post has so many likes, within 14 days. Only on Bluesky, Facebook, Instagram, Mastodon, Threads and YouTube; the others don’t tell us likes."
+           }
+          }
+         },
+         "media": {
+          "type": "array",
+          "description": "All its images and videos, in order. Empty for none.",
+          "items": {
+           "type": "object",
+           "required": [],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "description": "From POST /v1/media or GET /v1/posts."
+            },
+            "url": {
+             "type": "string",
+             "description": "Instead of id: the public https address of the file itself, up to 10 in one call."
+            },
+            "alt": {
+             "type": "string",
+             "description": "What the picture or video shows, for people who can’t see it."
+            },
+            "in_post": {
+             "type": "integer",
+             "minimum": 1,
+             "maximum": 21,
+             "description": "Which post of the thread it goes in: 1 is the first post, and also where it goes when you leave this out. 2 is the first of `thread`. Later posts take only images."
+            },
+            "tag_people": {
+             "type": "array",
+             "description": "Instagram: up to 20 people tagged in it. A picture needs x and y, where the name sits; a video takes only names. Empty for none.",
+             "items": {
+              "type": "object",
+              "required": [
+               "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+               "name": {
+                "type": "string",
+                "description": "Their Instagram username."
+               },
+               "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "On a picture: 0 left, 1 right."
+               },
+               "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "On a picture: 0 top, 1 bottom."
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "time": {
+          "type": "string",
+          "description": "When it goes out, like 2027-01-15T09:00. Without an offset it’s the project’s time zone (see GET /v1/channels); 2027-01-15T09:00+01:00 works too. “now” posts it right away. “next” takes the next free one of your posting times."
+         },
+         "label": {
+          "type": "string",
+          "description": "One of labels from GET /v1/channels, by its name. Empty takes it off."
+         },
+         "save_as": {
+          "type": "string",
+          "enum": [
+           "draft",
+           "scheduled"
+          ],
+          "description": "“scheduled” plans a draft, “draft” takes a planned post off the schedule. Leave it out to keep it as it is."
+         }
+        },
+        "required": []
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "post": {
+           "type": "object",
+           "required": [
+            "id",
+            "status",
+            "time",
+            "text",
+            "label",
+            "client_approved",
+            "approval",
+            "thread",
+            "first_comment",
+            "media",
+            "channels"
+           ],
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "status": {
+             "type": "string",
+             "enum": [
+              "draft",
+              "scheduled",
+              "publishing",
+              "published",
+              "partial",
+              "failed"
+             ]
+            },
+            "time": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "text": {
+             "type": "string"
+            },
+            "label": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "client_approved": {
+             "type": [
+              "boolean",
+              "null"
+             ],
+             "description": "Whether the client said yes to it as it is now. false: it won’t go out before they do, and a change of its text, files or channels needs a new yes. null: this project doesn’t ask a client."
+            },
+            "approval": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "required": [
+              "state",
+              "note"
+             ],
+             "description": "sent_back: they want it changed first, and note says what. null: neither.",
+             "properties": {
+              "state": {
+               "type": "string",
+               "enum": [
+                "waiting",
+                "sent_back"
+               ]
+              },
+              "note": {
+               "type": [
+                "string",
+                "null"
+               ]
+              }
+             }
+            },
+            "thread": {
+             "type": "array",
+             "description": "The posts that follow it.",
+             "items": {
+              "type": "string"
+             }
+            },
+            "first_comment": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "required": [
+              "text",
+              "after_minutes",
+              "at_likes"
+             ],
+             "properties": {
+              "text": {
+               "type": "string"
+              },
+              "after_minutes": {
+               "type": "number"
+              },
+              "at_likes": {
+               "type": [
+                "number",
+                "null"
+               ]
+              }
+             }
+            },
+            "media": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "id",
+               "kind",
+               "name",
+               "alt",
+               "in_post",
+               "tag_people"
+              ],
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "kind": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "alt": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "in_post": {
+                "type": "integer"
+               },
+               "tag_people": {
+                "type": "array",
+                "description": "People tagged on Instagram.",
+                "items": {
+                 "type": "object",
+                 "required": [
+                  "name"
+                 ],
+                 "properties": {
+                  "name": {
+                   "type": "string"
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "channels": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "id",
+               "network",
+               "name",
+               "status",
+               "own_text",
+               "own_first_comment",
+               "time",
+               "later_minutes",
+               "first_comment",
+               "repost",
+               "left_out",
+               "options",
+               "link",
+               "published_at",
+               "error",
+               "remarks",
+               "link_clicks",
+               "numbers"
+              ],
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "network": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               },
+               "own_text": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "own_first_comment": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Empty: none on this channel."
+               },
+               "time": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "When it goes out there, or was planned to."
+               },
+               "later_minutes": {
+                "type": "integer",
+                "description": "How long after the post’s time was chosen for it."
+               },
+               "first_comment": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "status",
+                 "time",
+                 "at_likes",
+                 "reason"
+                ],
+                "description": "What became of the first comment, once the post is out. unsure: it may be there, so it isn’t sent again.",
+                "properties": {
+                 "status": {
+                  "type": "string",
+                  "enum": [
+                   "waiting",
+                   "sending",
+                   "out",
+                   "failed",
+                   "unsure",
+                   "missed"
+                  ],
+                  "description": "missed: the post never got the likes it waited for."
+                 },
+                 "time": {
+                  "type": [
+                   "string",
+                   "null"
+                  ],
+                  "description": "null while it waits for likes."
+                 },
+                 "at_likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "reason": {
+                  "type": [
+                   "string",
+                   "null"
+                  ]
+                 }
+                }
+               },
+               "repost": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "status",
+                 "time",
+                 "at_likes",
+                 "reason"
+                ],
+                "description": "What became of the repost, once the post is out.",
+                "properties": {
+                 "status": {
+                  "type": "string",
+                  "enum": [
+                   "waiting",
+                   "sending",
+                   "out",
+                   "failed",
+                   "unsure",
+                   "missed"
+                  ],
+                  "description": "missed: the post never got the likes it waited for."
+                 },
+                 "time": {
+                  "type": [
+                   "string",
+                   "null"
+                  ],
+                  "description": "null while it waits for likes."
+                 },
+                 "at_likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "reason": {
+                  "type": [
+                   "string",
+                   "null"
+                  ]
+                 }
+                }
+               },
+               "left_out": {
+                "type": "array",
+                "description": "Media ids it goes without.",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "options": {
+                "type": "object"
+               },
+               "link": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Where it is live."
+               },
+               "published_at": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "error": {
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "description": "Why it didn’t go out."
+               },
+               "remarks": {
+                "type": "array",
+                "description": "What didn’t work although it’s out, such as the rest of a thread.",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "link_clicks": {
+                "type": [
+                 "number",
+                 "null"
+                ],
+                "description": "How often people pressed its links. null: they aren’t counted."
+               },
+               "numbers": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "required": [
+                 "views",
+                 "likes",
+                 "comments",
+                 "shares",
+                 "as_of"
+                ],
+                "description": "What people did with it so far. null: the network doesn’t tell us (Pinterest, Telegram, Discord, WordPress and Ghost never do), or not yet. Networks count differently, so compare posts within one network and never add up numbers from several.",
+                "properties": {
+                 "views": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "likes": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "comments": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "shares": {
+                  "type": [
+                   "number",
+                   "null"
+                  ]
+                 },
+                 "as_of": {
+                  "type": "string"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "problems": {
+           "type": "array",
+           "description": "What stops it from going out.",
+           "items": {
+            "type": "object",
+            "required": [
+             "channel_id",
+             "network",
+             "text"
+            ],
+            "properties": {
+             "channel_id": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "network": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "notes": {
+           "type": "array",
+           "description": "Good to know. These stop nothing.",
+           "items": {
+            "type": "object",
+            "required": [
+             "channel_id",
+             "network",
+             "text"
+            ],
+            "properties": {
+             "channel_id": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "network": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "post",
+          "problems",
+          "notes"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deletePost",
+    "summary": "Delete a post",
+    "description": "Deletes a planned post or a draft for good. Posts that are already out can’t be deleted here.",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/results": {
+   "get": {
+    "operationId": "getResults",
+    "summary": "What did best",
+    "description": "How the posts of the last 7, 30 or 90 days did, channel by channel: how many went out, what they got together, the best ones, and how the channel’s followers changed. With few posts or small numbers, say that it proves little.",
+    "parameters": [
+     {
+      "name": "days",
+      "in": "query",
+      "description": "Posts that went out in the last so many days. 30 when left out.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        7,
+        30,
+        90
+       ]
+      }
+     },
+     {
+      "name": "channel_ids",
+      "in": "query",
+      "description": "Only these channels. All when left out.",
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "style": "form",
+      "explode": false
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "What puts a post first. best, when left out: views where the network tells them, otherwise likes, otherwise link clicks. date: the latest first.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "best",
+        "date",
+        "clicks",
+        "views",
+        "likes",
+        "comments",
+        "shares"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "Posts per channel, up to 50; 5 when left out.",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "time_zone": {
+           "type": "string"
+          },
+          "days": {
+           "type": "number"
+          },
+          "channels": {
+           "type": "array",
+           "description": "Channels without a post in that time are left out.",
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "network",
+             "name",
+             "followers",
+             "account",
+             "posts",
+             "link_clicks",
+             "numbers",
+             "sorted_by",
+             "top_posts"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "network": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "followers": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "now",
+               "change",
+               "since"
+              ],
+              "description": "Counted once a day. since: the start of the time asked for, or the day we began to count, if that was later. null: the network doesn’t tell us, or not yet.",
+              "properties": {
+               "now": {
+                "type": "number"
+               },
+               "change": {
+                "type": "number"
+               },
+               "since": {
+                "type": "string",
+                "description": "The first day counted, 2026-12-01."
+               }
+              }
+             },
+             "account": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "days_known",
+               "views",
+               "people_a_day",
+               "interactions",
+               "profile_visits",
+               "profile_clicks"
+              ],
+              "description": "The profile itself in that time, with posts that went out elsewhere. people_a_day: on a usual day. Only Instagram, Facebook and Threads tell; null: not told, or not yet.",
+              "properties": {
+               "days_known": {
+                "type": "number"
+               },
+               "views": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "people_a_day": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "interactions": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "profile_visits": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "profile_clicks": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               }
+              }
+             },
+             "posts": {
+              "type": "number",
+              "description": "How many went out."
+             },
+             "link_clicks": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "numbers": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "views",
+               "likes",
+               "comments",
+               "shares"
+              ],
+              "description": "Of all those posts together, so far. null: the network doesn’t tell us, or its posts may only be looked at one by one (YouTube). Networks count differently: compare within a channel, and never add up several.",
+              "properties": {
+               "views": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "likes": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "comments": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "shares": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               }
+              }
+             },
+             "sorted_by": {
+              "type": "string",
+              "enum": [
+               "date",
+               "clicks",
+               "views",
+               "likes",
+               "comments",
+               "shares"
+              ],
+              "description": "date: the latest posts, because there are no numbers to compare."
+             },
+             "top_posts": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "required": [
+                "post_id",
+                "text",
+                "media",
+                "link",
+                "published_at",
+                "link_clicks",
+                "numbers"
+               ],
+               "properties": {
+                "post_id": {
+                 "type": "string"
+                },
+                "text": {
+                 "type": "string",
+                 "description": "As it was on this channel, the first 500 characters."
+                },
+                "media": {
+                 "type": "array",
+                 "description": "image or video, one for each file.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "link": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "Where it is live."
+                },
+                "published_at": {
+                 "type": "string"
+                },
+                "link_clicks": {
+                 "type": [
+                  "number",
+                  "null"
+                 ]
+                },
+                "numbers": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "required": [
+                  "views",
+                  "likes",
+                  "comments",
+                  "shares",
+                  "as_of"
+                 ],
+                 "properties": {
+                  "views": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "likes": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "comments": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "shares": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "as_of": {
+                   "type": "string"
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "time_zone",
+          "days",
+          "channels"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/comments": {
+   "get": {
+    "operationId": "listComments",
+    "summary": "Posts with comments",
+    "description": "Published posts of the last 90 days that people wrote comments under, on the networks, the latest first. is_new: nobody has opened them since the last one came. GET /v1/posts/{id}/comments has what they wrote.",
+    "parameters": [
+     {
+      "name": "only_new",
+      "in": "query",
+      "description": "Only posts with something new.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "time_zone": {
+           "type": "string"
+          },
+          "posts": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "post_id",
+             "channel_id",
+             "network",
+             "text",
+             "published_at",
+             "comments",
+             "is_new",
+             "open"
+            ],
+            "properties": {
+             "post_id": {
+              "type": "string"
+             },
+             "channel_id": {
+              "type": "string"
+             },
+             "network": {
+              "type": "string"
+             },
+             "text": {
+              "type": "string",
+              "description": "How the post begins."
+             },
+             "published_at": {
+              "type": "string"
+             },
+             "comments": {
+              "type": "number"
+             },
+             "is_new": {
+              "type": "boolean"
+             },
+             "open": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "time_zone",
+          "posts"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/posts/{id}/comments": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "operationId": "readComments",
+    "summary": "Comments under a post",
+    "description": "What people wrote under a published post on one channel, the latest first, read from the network.",
+    "parameters": [
+     {
+      "name": "channel_id",
+      "in": "query",
+      "description": "Which channel, from GET /v1/comments. May be left out when only one has comments.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "description": "next_page of the answer before, for older ones.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "time_zone": {
+           "type": "string"
+          },
+          "network": {
+           "type": "string"
+          },
+          "comments": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "name",
+             "text",
+             "at",
+             "likes",
+             "is_ours",
+             "is_hidden",
+             "can_answer",
+             "suggested_answer",
+             "url",
+             "answers"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "null: the network doesn’t say who."
+             },
+             "text": {
+              "type": "string",
+              "description": "Empty for a picture or a sticker."
+             },
+             "at": {
+              "type": "string"
+             },
+             "likes": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "is_ours": {
+              "type": "boolean",
+              "description": "Written by the channel itself."
+             },
+             "is_hidden": {
+              "type": "boolean"
+             },
+             "can_answer": {
+              "type": "boolean",
+              "description": "It can be answered from here."
+             },
+             "suggested_answer": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "url": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "answers": {
+              "type": "array",
+              "description": "The oldest first.",
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "name",
+                "text",
+                "at",
+                "likes",
+                "is_ours",
+                "is_hidden",
+                "can_answer",
+                "suggested_answer",
+                "url"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "null: the network doesn’t say who."
+                },
+                "text": {
+                 "type": "string",
+                 "description": "Empty for a picture or a sticker."
+                },
+                "at": {
+                 "type": "string"
+                },
+                "likes": {
+                 "type": [
+                  "number",
+                  "null"
+                 ]
+                },
+                "is_ours": {
+                 "type": "boolean",
+                 "description": "Written by the channel itself."
+                },
+                "is_hidden": {
+                 "type": "boolean"
+                },
+                "can_answer": {
+                 "type": "boolean",
+                 "description": "It can be answered from here."
+                },
+                "suggested_answer": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "url": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "next_page": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "open": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "time_zone",
+          "network",
+          "comments",
+          "next_page",
+          "open"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/posts/{id}/answers": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "post": {
+    "operationId": "suggestAnswers",
+    "summary": "Suggest answers to comments",
+    "description": "Puts your answer under each comment, on the page Comments in Postaluma. Nothing goes out by this. Leave out what has an answer of the channel already. A second answer for the same comment replaces the first.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "channel_id": {
+          "type": "string",
+          "description": "Which channel, from GET /v1/comments. May be left out when only one has comments."
+         },
+         "answers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+           "type": "object",
+           "required": [
+            "comment_id",
+            "text"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "comment_id": {
+             "type": "string",
+             "description": "The id of the comment, from GET /v1/posts/{id}/comments."
+            },
+            "text": {
+             "type": "string",
+             "description": "What the channel would answer, as plain text."
+            }
+           }
+          }
+         }
+        },
+        "required": [
+         "answers"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "suggested": {
+           "type": "number"
+          },
+          "open": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "suggested",
+          "open"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/songs": {
+   "get": {
+    "operationId": "findSongs",
+    "summary": "Songs for a reel",
+    "description": "Songs from Instagram’s own library that can play over a reel, for the option song. An account doesn’t get every song Instagram has.",
+    "parameters": [
+     {
+      "name": "channel_id",
+      "in": "query",
+      "description": "An Instagram channel, from GET /v1/channels.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "description": "A title, an artist or a mood. Without it, what’s popular now.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "songs": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "title",
+             "artist",
+             "duration_seconds"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "artist": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "duration_seconds": {
+              "type": [
+               "number",
+               "null"
+              ]
+             }
+            }
+           }
+          }
+         },
+         "required": [
+          "songs"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/share": {
+   "post": {
+    "operationId": "sharePosts",
+    "summary": "Make a link for a client",
+    "description": "A link where somebody without an account can see planned posts and drafts as each network will show them, comment, or say they look good. One link for all of them. Give them the link and let them send it themselves. For several posts it works for 30 days.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "post_ids": {
+          "type": "array",
+          "description": "The ids of 1 to 100 posts.",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "post_ids"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "link": {
+           "type": "string"
+          },
+          "ends_at": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "link",
+          "ends_at"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/link-page": {
+   "get": {
+    "operationId": "getLinkPage",
+    "summary": "Your link page",
+    "description": "The project’s public page of links, for the bio of its accounts: its address, name, text and links, how many visits it had, and how often each link was pressed.",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "address": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "links": {
+           "type": "array",
+           "description": "From top to bottom.",
+           "items": {
+            "type": "object",
+            "required": [
+             "title",
+             "url",
+             "presses"
+            ],
+            "properties": {
+             "title": {
+              "type": "string"
+             },
+             "url": {
+              "type": "string"
+             },
+             "presses": {
+              "type": "integer",
+              "minimum": 0
+             }
+            }
+           }
+          },
+          "visits": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "address",
+          "title",
+          "text",
+          "links",
+          "visits"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateLinkPage",
+    "summary": "Change your link page",
+    "description": "Changes the name, the text or the links of the project’s public link page. Visitors see it at once. What you leave out stays as it is.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "title": {
+          "type": "string",
+          "description": "The name on top, up to 60 characters."
+         },
+         "text": {
+          "type": "string",
+          "description": "The line under it, up to 200 characters. Empty for none."
+         },
+         "links": {
+          "type": "array",
+          "description": "All links from top to bottom, also those that stay: call GET /v1/link-page first. One you leave out is taken off the page.",
+          "items": {
+           "type": "object",
+           "required": [
+            "url"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "title": {
+             "type": "string",
+             "description": "What the button says, up to 80 characters. The site’s name when left out."
+            },
+            "url": {
+             "type": "string",
+             "description": "A web address, an email address or a phone number."
+            }
+           }
+          }
+         }
+        },
+        "required": []
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "address": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "links": {
+           "type": "array",
+           "description": "From top to bottom.",
+           "items": {
+            "type": "object",
+            "required": [
+             "title",
+             "url",
+             "presses"
+            ],
+            "properties": {
+             "title": {
+              "type": "string"
+             },
+             "url": {
+              "type": "string"
+             },
+             "presses": {
+              "type": "integer",
+              "minimum": 0
+             }
+            }
+           }
+          },
+          "visits": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "address",
+          "title",
+          "text",
+          "links",
+          "visits"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/webhooks": {
+   "get": {
+    "operationId": "listWebhooks",
+    "summary": "Your webhooks",
+    "description": "The addresses that hear when a post is finished, the same as in Settings → Webhooks.",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "webhooks": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "url": {
+              "type": "string"
+             },
+             "created_at": {
+              "type": "string"
+             },
+             "error": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "What was wrong with the last message, if it didn’t arrive."
+             }
+            },
+            "required": [
+             "id",
+             "url",
+             "created_at",
+             "error"
+            ]
+           }
+          }
+         },
+         "required": [
+          "webhooks"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "post": {
+    "operationId": "addWebhook",
+    "summary": "Add a webhook",
+    "description": "From then on the address gets every post of the project once it’s finished. Up to 20 for a project. The secret proves that a message is from us, and it’s only in this answer.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "It has to start with https:// and be public."
+         }
+        },
+        "required": [
+         "url"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "webhook": {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "url": {
+             "type": "string"
+            },
+            "created_at": {
+             "type": "string"
+            },
+            "error": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "What was wrong with the last message, if it didn’t arrive."
+            }
+           },
+           "required": [
+            "id",
+            "url",
+            "created_at",
+            "error"
+           ]
+          },
+          "secret": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "webhook",
+          "secret"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/webhooks/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "delete": {
+    "operationId": "deleteWebhook",
+    "summary": "Delete a webhook",
+    "description": "The address hears nothing from then on.",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/media": {
+   "post": {
+    "operationId": "addMedia",
+    "summary": "Add an image or video",
+    "description": "Send the file itself in a form, or the public https address of one. Use the id in a post soon: files that no post uses are deleted after a few days.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        },
+        "required": [
+         "file"
+        ]
+       }
+      },
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "The address of the file itself, not of a page that shows it. It has to open without signing in."
+         },
+         "name": {
+          "type": "string",
+          "description": "A file name, to tell it apart later."
+         }
+        },
+        "required": [
+         "url"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "media": {
+           "type": "object",
+           "required": [
+            "id",
+            "kind",
+            "name",
+            "width",
+            "height",
+            "duration_seconds"
+           ],
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "kind": {
+             "type": "string"
+            },
+            "name": {
+             "type": "string"
+            },
+            "width": {
+             "type": [
+              "number",
+              "null"
+             ]
+            },
+            "height": {
+             "type": [
+              "number",
+              "null"
+             ]
+            },
+            "duration_seconds": {
+             "type": [
+              "number",
+              "null"
+             ]
+            }
+           }
+          }
+         },
+         "required": [
+          "media"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  }
+ },
+ "webhooks": {
+  "post.finished": {
+   "post": {
+    "operationId": "postFinished",
+    "summary": "A post is finished",
+    "description": "Sent to the addresses in Settings → Webhooks once a post is done on all its channels, whether it went out or not. Signed as in standardwebhooks.com. How to check it: https://postaluma.com/docs/webhooks",
+    "security": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "enum": [
+           "post.finished"
+          ]
+         },
+         "timestamp": {
+          "type": "string"
+         },
+         "data": {
+          "type": "object",
+          "properties": {
+           "post": {
+            "type": "object",
+            "required": [
+             "id",
+             "status",
+             "time",
+             "text",
+             "label",
+             "client_approved",
+             "approval",
+             "thread",
+             "first_comment",
+             "media",
+             "channels"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "status": {
+              "type": "string",
+              "enum": [
+               "draft",
+               "scheduled",
+               "publishing",
+               "published",
+               "partial",
+               "failed"
+              ]
+             },
+             "time": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "text": {
+              "type": "string"
+             },
+             "label": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "client_approved": {
+              "type": [
+               "boolean",
+               "null"
+              ],
+              "description": "Whether the client said yes to it as it is now. false: it won’t go out before they do, and a change of its text, files or channels needs a new yes. null: this project doesn’t ask a client."
+             },
+             "approval": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "state",
+               "note"
+              ],
+              "description": "sent_back: they want it changed first, and note says what. null: neither.",
+              "properties": {
+               "state": {
+                "type": "string",
+                "enum": [
+                 "waiting",
+                 "sent_back"
+                ]
+               },
+               "note": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               }
+              }
+             },
+             "thread": {
+              "type": "array",
+              "description": "The posts that follow it.",
+              "items": {
+               "type": "string"
+              }
+             },
+             "first_comment": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "required": [
+               "text",
+               "after_minutes",
+               "at_likes"
+              ],
+              "properties": {
+               "text": {
+                "type": "string"
+               },
+               "after_minutes": {
+                "type": "number"
+               },
+               "at_likes": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               }
+              }
+             },
+             "media": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "kind",
+                "name",
+                "alt",
+                "in_post",
+                "tag_people"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "kind": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                },
+                "alt": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "in_post": {
+                 "type": "integer"
+                },
+                "tag_people": {
+                 "type": "array",
+                 "description": "People tagged on Instagram.",
+                 "items": {
+                  "type": "object",
+                  "required": [
+                   "name"
+                  ],
+                  "properties": {
+                   "name": {
+                    "type": "string"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             },
+             "channels": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "network",
+                "name",
+                "status",
+                "own_text",
+                "own_first_comment",
+                "time",
+                "later_minutes",
+                "first_comment",
+                "repost",
+                "left_out",
+                "options",
+                "link",
+                "published_at",
+                "error",
+                "remarks",
+                "link_clicks",
+                "numbers"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "network": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                },
+                "status": {
+                 "type": "string"
+                },
+                "own_text": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "own_first_comment": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "Empty: none on this channel."
+                },
+                "time": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "When it goes out there, or was planned to."
+                },
+                "later_minutes": {
+                 "type": "integer",
+                 "description": "How long after the post’s time was chosen for it."
+                },
+                "first_comment": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "required": [
+                  "status",
+                  "time",
+                  "at_likes",
+                  "reason"
+                 ],
+                 "description": "What became of the first comment, once the post is out. unsure: it may be there, so it isn’t sent again.",
+                 "properties": {
+                  "status": {
+                   "type": "string",
+                   "enum": [
+                    "waiting",
+                    "sending",
+                    "out",
+                    "failed",
+                    "unsure",
+                    "missed"
+                   ],
+                   "description": "missed: the post never got the likes it waited for."
+                  },
+                  "time": {
+                   "type": [
+                    "string",
+                    "null"
+                   ],
+                   "description": "null while it waits for likes."
+                  },
+                  "at_likes": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "reason": {
+                   "type": [
+                    "string",
+                    "null"
+                   ]
+                  }
+                 }
+                },
+                "repost": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "required": [
+                  "status",
+                  "time",
+                  "at_likes",
+                  "reason"
+                 ],
+                 "description": "What became of the repost, once the post is out.",
+                 "properties": {
+                  "status": {
+                   "type": "string",
+                   "enum": [
+                    "waiting",
+                    "sending",
+                    "out",
+                    "failed",
+                    "unsure",
+                    "missed"
+                   ],
+                   "description": "missed: the post never got the likes it waited for."
+                  },
+                  "time": {
+                   "type": [
+                    "string",
+                    "null"
+                   ],
+                   "description": "null while it waits for likes."
+                  },
+                  "at_likes": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "reason": {
+                   "type": [
+                    "string",
+                    "null"
+                   ]
+                  }
+                 }
+                },
+                "left_out": {
+                 "type": "array",
+                 "description": "Media ids it goes without.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "options": {
+                 "type": "object"
+                },
+                "link": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "Where it is live."
+                },
+                "published_at": {
+                 "type": [
+                  "string",
+                  "null"
+                 ]
+                },
+                "error": {
+                 "type": [
+                  "string",
+                  "null"
+                 ],
+                 "description": "Why it didn’t go out."
+                },
+                "remarks": {
+                 "type": "array",
+                 "description": "What didn’t work although it’s out, such as the rest of a thread.",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "link_clicks": {
+                 "type": [
+                  "number",
+                  "null"
+                 ],
+                 "description": "How often people pressed its links. null: they aren’t counted."
+                },
+                "numbers": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "required": [
+                  "views",
+                  "likes",
+                  "comments",
+                  "shares",
+                  "as_of"
+                 ],
+                 "description": "What people did with it so far. null: the network doesn’t tell us (Pinterest, Telegram, Discord, WordPress and Ghost never do), or not yet. Networks count differently, so compare posts within one network and never add up numbers from several.",
+                 "properties": {
+                  "views": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "likes": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "comments": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "shares": {
+                   "type": [
+                    "number",
+                    "null"
+                   ]
+                  },
+                  "as_of": {
+                   "type": "string"
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "required": [
+           "post"
+          ]
+         }
+        },
+        "required": [
+         "type",
+         "timestamp",
+         "data"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Any 2xx: we don’t send it again."
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "A key from Settings → API in Postaluma. It opens one project."
+   }
+  },
+  "responses": {
+   "Error": {
+    "description": "It didn’t work. 400: something in the request, 401: the key, 404: no such post, 409: it’s being published, 429: more than 120 requests in a minute.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "error": {
+         "type": "string",
+         "description": "What to do about it."
+        }
+       },
+       "required": [
+        "error"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
